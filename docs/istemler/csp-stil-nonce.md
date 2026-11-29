@@ -64,13 +64,14 @@ Hatalar, CSP'de nonce varken `'unsafe-inline'` ifadesinin yok sayıldığını b
 - `cd src-tauri && cargo check --locked` — başarılı: `Finished dev profile`, çıkış kodu 0.
 - `bun run build` — başarılı: 33 sayfa, `Complete!` (yönetici ortamında; işçi sandbox'ında `bun.exe` erişim engeline takıldı).
 - CDP ölçümü — yönetici tarafından yukarıdaki tabloda verildi; bu işçi ortamında tekrar edilmedi.
+- Kurulu v0.0.3 MSI, 2026-11-30'da Windows'ta ayrı WebView2 veri klasörüyle CDP üzerinden ölçüldü. Genel Bakış → Geçmiş → Tanılama → Ayarlar → Genel Bakış geçişlerinin tümünde 3 stylesheet, `ul` list-style `none` ve 0 CSP hatası görüldü. Geçmiş ve Tanılama ekranlarında düğmeler, kartlar ve durum etiketleri temaya uygun, içerik üstteydi. MSI SHA-256'sı Release digest'iyle eşleşti ve mevcut per-machine kurulumun üstüne kurulum başarılı oldu; ekran görüntüleri depoya eklenmedi.
 
 ## Bilinen sınırlamalar ve açık maddeler
 
-- Android'de yeniden doğrulama v0.0.3-deneme sonrasına kaldı; düzeltilmiş paketler henüz yeniden yayımlanmadı.
+- Android'de düzeltilmiş v0.0.3-deneme APK'si yeniden doğrulanmadı.
 - Stil için `'unsafe-inline'` etkin hale gelir; ifade önceki CSP'de de yazılıydı. `script-src` koruması değişmedi.
 - İki işçi sandbox kısıtı nedeniyle derleme yapamadı; ölçüm yönetici Anafor müdahale izniyle alındı.
 
 ## PR
 
-PR #56 kapatıldı; ilgili kayıtlar bu PR'a taşındı (bu PR: `fix/csp-stil-nonce`).
+PR #56 kapatıldı; ilgili kayıtlar bu PR'a taşındı (bu PR: `fix/csp-stil-nonce`). Düzeltme [PR #57](https://github.com/frudotz/netcheck/pull/57) ile yayımlandı.

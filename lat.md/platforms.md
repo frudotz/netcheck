@@ -18,7 +18,7 @@ Current state on `master` (`dbe4c91`). The course's feature × platform table (T
 
 | Platform | Level | Notes |
 |---|---|---|
-| Windows | Verified | Dev and release builds run; MSI/NSIS produced but not installed; ICMP via `IcmpSendEcho` |
+| Windows | Verified | Dev and release builds run; v0.0.3 release MSI installed and checked over CDP (no CSP errors across navigation); ICMP via `IcmpSendEcho` |
 | macOS | CI + partial run | Rust check and tests in CI. PR #28 ran a debug `.app`, where native diagnostics returned real results. The window UI was not exercised interactively |
 | Linux | CI | Rust check and tests in CI; never launched as an app |
 | Android | Verified | Android 16 emulator and a physical Redmi Note 13 Pro (Android 16 / HyperOS 3.0) on Wi-Fi and Turkcell mobile data; see [[platforms#Android]] |

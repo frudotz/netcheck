@@ -42,6 +42,9 @@ PR #54 yayın workflow'unun belge eksiklerini tamamlamak ve PR #55 ürün sürü
 4. "telegram secretlarını ekledim diğer adımlara devam edelim"
 5. "apkyı kurmayı denedim uygulama açılıyor fonksiyonlar çalışıyor ama arayüz patlıyor. bazı menülerde butonlar temaya uygun değil, metinler tasarımın dışında konumlanabiliyor. msi ve exe dosyalarını indirdim ama henüz denemedim"
 6. "ekran görüntülerini şu an iletmeye üşendim, kritik bir durum değilse pas geçelim"
+7. "bilgisayarda güncel sürümün kurulumunu kontrolünü halletsene"
+8. "tamam teslime geçelim"
+9. "tamamdır gönderdim"
 
 ## Plan
 
@@ -62,17 +65,20 @@ Diğer `0.1.0` eşleşmeleri değişmez `v0.1.0-batch-01` etiketi ve geçmiş ka
 - #54, master'a alındıktan sonra #55 dalına master merge commit'i `6b4c7b9` ile birleştirildi; CI yeniden yeşil oldu ve #55 merge commit'i `ba52ede` ile master'a alındı.
 - `v0.0.1-deneme`: `ba52ede` üzerinde pre-release; Release run `46293582555` başarılı, 9 dosya. Üretilenler Windows MSI/EXE, macOS universal DMG ve `app.tar.gz`, Linux DEB/RPM/AppImage (79 MB), Android APK (35 MB) ve imzasız iOS IPA.
 - `v0.0.2-deneme`: `ba52ede` üzerinde; Release run `46297243911` başarılı, 9 dosya. Sahip ekran görüntüsüyle Telegram'da başlangıç mesajını, Masaüstü/Android/iOS ✅ ve run/release bağlantılarını içeren sonuç mesajını, RPM/DEB/DMG/setup.exe/MSI/`app.tar.gz`/IPA dosyalarını ve AppImage'ın 50 MB sınırını aştığı mesajını doğruladı. Android APK (35 MB) gönderimi `curl: (28) Operation timed out after 300000 milliseconds with 0 bytes received` hatasıyla sonuçlandı; APK Release sayfasında mevcut.
+- `v0.0.3-deneme`: PR #57 merge commit'i `98fe89b` üzerinde etiketlendi. Release run `46306237663` başarılı; dokuz dosya yayımlandı (öncekiyle aynı türler, `NetCheck_0.2.0_*`, `netcheck_v0.0.3-deneme_android.apk`, `netcheck_v0.0.3-deneme_ios_unsigned.ipa`). Telegram başlangıç ve sonuç işleri başarılı; gönderim kaydında gönderilemedi veya curl hatası yok ve APK bu kez zaman aşımına uğramadı.
+- Windows doğrulaması (2026-11-30, yönetici tarafından sahibin isteğiyle): v0.0.3 MSI SHA-256'sı Release digest'iyle eşleşti (`2dd2fb92…f3b3ff`). `C:\Program Files\NetCheck` altındaki per-machine v0.0.2 kurulumunun üstüne `msiexec /i … /qb` ile kuruldu; kurulum başarılı, çıkış kodu 0. Uygulama ayrı WebView2 veri klasörüyle açılarak CDP'den ölçüldü: Genel Bakış → Geçmiş → Tanılama → Ayarlar → Genel Bakış geçişlerinde her seferinde 3 stylesheet, `ul` list-style `none`, 0 CSP hatası. Geçmiş ve Tanılama ekranlarında düğmeler, kartlar ve durum etiketleri temaya uygundu; içerik üstte kaldı. Görüntüler depoya eklenmedi.
+- Teslim: sahip 2026-11-30'da Telegram "Proje Teslimleri"ne v0.0.3-deneme Release bağlantısını ve bot mesajı ekran görüntüsünü gönderdi (sahip bildirdi).
 - Cihaz denemesi: sahip `v0.0.2-deneme` APK'sini telefona kurdu; uygulama açıldı ve işlevler çalıştı. Bazı menülerde düğmeler tema ile uyumsuzdu ve metinler tasarım alanı dışına taşabiliyordu. Ekran görüntüsü, ekran adı ve cihaz/Android sürümü kaydedilmedi; sahip kritik bulmadı ve incelemeyi sonraya bıraktı. Yerel derlemelerle doğrulanan önceki Android denemeleri (#23, #30) ile CI release APK'si arasındaki fark, release derlemesi ve Tauri crate'lerinin `cargo update` ile güncellenmesi olabilir; bu yalnızca doğrulanmamış hipotezdir.
-- MSI/EXE indirildi ancak denenmedi; macOS/Linux/iOS paketleri denenmedi.
+- Windows v0.0.3 MSI kuruldu ve doğrulandı; macOS/Linux/iOS paketleri denenmedi.
 - Bağlantı hedefleri — değiştirilen dosyalardaki göreli Markdown bağlantıları hedef dosya kontrolünden geçirildi.
 
 ## Bilinen sınırlamalar ve açık maddeler
 
-- Android APK Telegram'a yüklenemedi: 35 MB dosya gönderimi 300 saniyede sıfır bayt alınarak zaman aşımına uğradı. `release.yml` gönderimde `sendDocument --max-time 300` kullanıyor ve yeniden deneme yapmıyor; değişiklik gerekip gerekmediğine sahip karar verecek.
-- Sahip telefonda APK arayüz bozulması bildirdi; nedeni bulundu: [CSP stil nonce sorunu](csp-stil-nonce.md). Düzeltme yerel release exe'de doğrulandı; Android'de yeniden doğrulama bekliyor.
-- Windows paketi sahip tarafından açıldı ve APK ile aynı arayüz bozulmasını gösterdi (aynı neden); macOS, Linux ve iOS paketleri denenmedi. iOS IPA imzasızdır.
-- Telegram teslimi (release bağlantısı ve bot ekran görüntüsü) sahibin "Proje Teslimleri" kanalında yapması gereken açık maddedir; tamamlandığı doğrulanmadı.
+- Android APK Telegram zaman aşımı v0.0.2'de bir kez görüldü; v0.0.3'te tekrarlanmadı. `release.yml` değişmedi, bu nedenle durum aralıklı olabilir.
+- Arayüz bozulması PR #57 ile düzeltildi ve Windows v0.0.3 MSI kurulumunda doğrulandı; Android v0.0.3 APK'si yeniden denenmedi.
+- macOS, Linux ve iOS paketleri denenmedi. iOS IPA imzasızdır.
+- Telegram teslimi yapıldı (sahip bildirdi, 2026-11-30).
 
 ## PR
 
-[PR #54](https://github.com/frudotz/netcheck/pull/54) · [PR #55](https://github.com/frudotz/netcheck/pull/55)
+[PR #54](https://github.com/frudotz/netcheck/pull/54) · [PR #55](https://github.com/frudotz/netcheck/pull/55) · [PR #57](https://github.com/frudotz/netcheck/pull/57)
