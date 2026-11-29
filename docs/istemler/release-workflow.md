@@ -69,8 +69,8 @@ Diğer `0.1.0` eşleşmeleri değişmez `v0.1.0-batch-01` etiketi ve geçmiş ka
 ## Bilinen sınırlamalar ve açık maddeler
 
 - Android APK Telegram'a yüklenemedi: 35 MB dosya gönderimi 300 saniyede sıfır bayt alınarak zaman aşımına uğradı. `release.yml` gönderimde `sendDocument --max-time 300` kullanıyor ve yeniden deneme yapmıyor; değişiklik gerekip gerekmediğine sahip karar verecek.
-- Sahip telefonda APK arayüz bozulması bildirdi. Kanıt görseli, etkilenen ekran adı ve cihaz/Android sürümü kaydedilmedi; inceleme sonraya bırakıldı.
-- MSI ve EXE indirildi ancak denenmedi; macOS, Linux ve iOS paketleri denenmedi. iOS IPA imzasızdır.
+- Sahip telefonda APK arayüz bozulması bildirdi; nedeni bulundu: [CSP stil nonce sorunu](csp-stil-nonce.md). Düzeltme yerel release exe'de doğrulandı; Android'de yeniden doğrulama bekliyor.
+- Windows paketi sahip tarafından açıldı ve APK ile aynı arayüz bozulmasını gösterdi (aynı neden); macOS, Linux ve iOS paketleri denenmedi. iOS IPA imzasızdır.
 - Telegram teslimi (release bağlantısı ve bot ekran görüntüsü) sahibin "Proje Teslimleri" kanalında yapması gereken açık maddedir; tamamlandığı doğrulanmadı.
 
 ## PR
