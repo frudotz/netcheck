@@ -83,3 +83,9 @@ The panel's code is written with Tailwind utilities. Rewriting it in plain CSS w
 Turkish is the default app language; the user can switch app screens to English, Arabic or Persian, and Arabic and Persian are RTL.
 
 Originally only the information pages were multilingual. Course Tasks 12–14 require switching the app language and four-language state and detail texts, and [[AGENTS.md]] treats task files as binding, so on 2026-10-21 the owner authorized an app language setting (conflict C-2 in [[docs/course-compliance.md]]; instructor confirmation pending). To keep the change small, only texts moved into the dictionary are translated; see [[frontend#Localization]].
+
+## Style CSP nonces disabled
+
+Tauri asset CSP modification is disabled for `style-src` in [[src-tauri/tauri.conf.json]] so Astro ClientRouter can apply styles fetched with later pages.
+
+Tauri's generated style nonce is absent from the first document's CSP on ClientRouter navigation; CSP3 then ignores `'unsafe-inline'` while a nonce is present. `script-src` remains protected, including Tauri's inline script hashes/nonces. The local release executable retained all three stylesheets and had no CSP errors after navigation; see [[docs/istemler/csp-stil-nonce.md]].
