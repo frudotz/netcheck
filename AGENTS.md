@@ -12,6 +12,7 @@ Bu belge, bu depoda çalışan tüm yapay zeka ajanları (Antigravity, Cursor, C
 | [`docs/veri-modeli.md`](docs/veri-modeli.md) | Veri sözleşmesi: tipler, alanlar, ilişkiler, örnek veri | Alan tabloları yalnız burada; tiplerin kendisi `src/lib/types/` içinde. |
 | [`docs/komutlar.md`](docs/komutlar.md) | Uygulama Rust komutları: girdi, çıktı, tipli hata | Yeni ya da değişen komut burada belgelenir; ekranlar yalnız `src/lib/native.ts` üzerinden çağırır. |
 | [`docs/platform-destegi.md`](docs/platform-destegi.md) | Özellik × platform tablosu ve doğrulama düzeyleri | Yeni özellik eklenirken bu tablo güncellenir; desteklenmeyen özellik o platformda görünmez. |
+| [`docs/yayin-ve-telegram.md`](docs/yayin-ve-telegram.md) | Etiketle otomatik yayın ve isteğe bağlı Telegram bildirimi | Sürüm etiketi atmadan önce `package.json` ve `src-tauri/tauri.conf.json` `version` değerleri eşitlenir; Telegram token'ı yalnız GitHub Secrets'ta tutulur, depoya yazılmaz. |
 | [`docs/izinler.md`](docs/izinler.md) | İzin envanteri ve gerekçeleri (platform başına) | Açıklanamayan izin istenmez. Yeni izin ya da capability önce burada gerekçelendirilir; envanterin tek kaynağı `src-tauri/src/platform/permissions.rs`, testleri `cargo test permissions`. |
 | [`docs/klasor-mimarisi.md`](docs/klasor-mimarisi.md) | Dizin ve dosya mimarisi | Klasör yapısı yalnızca burada tanımlanır. Yeni dosya eklerken bu hiyerarşiye uy. |
 | [`docs/branding.md`](docs/branding.md) | Marka, renk token'ları, ikonlar | Ad-hoc renk yazılmaz; yalnızca `src/styles/app.css` içindeki CSS değişkenleri kullanılır. Yeni token önce burada tanımlanır. |
@@ -44,7 +45,7 @@ Bu belge, bu depoda çalışan tüm yapay zeka ajanları (Antigravity, Cursor, C
 - Rust testleri: `cd src-tauri && cargo test`
 - Tip kontrolü: `bun run check` (`astro check` ve `svelte-check`; 0 hata / 0 uyarı beklenir)
 - Android: `bun run tauri android build --target aarch64 --apk` (önkoşullar: [`docs/kurulum.md`](docs/kurulum.md))
-- CI: [`.github/workflows/cross-platform.yml`](.github/workflows/cross-platform.yml) — PR'larda Windows/Linux/macOS derleme + test ve Android/iOS Rust derleme kontrolü
+- CI: [`.github/workflows/cross-platform.yml`](.github/workflows/cross-platform.yml) — PR'larda Windows/Linux/macOS derleme + test ve Android/iOS Rust derleme kontrolü; [`.github/workflows/release.yml`](.github/workflows/release.yml) — etiket/elle çalıştırmada kurulum dosyaları + Release, PR'da yalnız derleme denemesi
 
 ## 3. Geliştirme ve Git Kuralları
 
