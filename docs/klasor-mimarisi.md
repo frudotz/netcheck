@@ -16,7 +16,7 @@ netcheck/
 ├── astro.config.mjs         # Astro entegrasyonları (Svelte, React, MDX) ve Vite port ayarları
 ├── tsconfig.json            # TypeScript yapılandırması ve $lib alias'ı
 ├── .gitignore               # Versiyon kontrol dışı bırakılan dosyalar
-├── .github/workflows/       # CI: Linux/macOS/Windows + Android/iOS Rust derleme kontrolü
+├── .github/workflows/       # CI: Linux/macOS/Windows + Android/iOS derleme kontrolü; release.yml etiketli yayın ve elle/PR derlemesi
 │
 ├── scripts/                 # Geliştirme betikleri (Bun ile çalışır; uygulamaya girmez) — ekran görüntüsü teslimi: docs/kurulum.md
 ├── public/                  # Statik varlıklar (Derlenmeyen logolar, favicon, görseller)

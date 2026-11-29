@@ -32,7 +32,13 @@ A change is not done until the checks matching what it touched pass; CI enforces
 
 - **Desktop** (Windows, Ubuntu, macOS): `bun install --frozen-lockfile`, `bun run build`, svelte-check (Linux only), `cargo check --locked`, `cargo test --locked`. The macOS job is where [[tests#ICMP#Darwin concurrent loopback]] runs.
 - **Mobile Rust:** `cargo check --locked --lib` for `aarch64-linux-android` (NDK clang from the runner) and `aarch64-apple-ios`. The Android job then builds the `aarch64` debug APK with `tauri android build` and runs [[tests#Permission inventory#Merged Android manifest agrees]] against the merged manifest, so a dependency that adds a permission fails the job.
-- Not covered: installers, IPA packaging, simulators, devices, and frontend behavior.
+- Not covered by this workflow: release installers, APK/IPA packaging, simulators, devices, and frontend behavior. Release packaging is handled separately by [[.github/workflows/release.yml]].
+
+## Release
+
+[[.github/workflows/release.yml]] builds platform packages for tags and stores non-release runs as artifacts; packages have not been tested on devices (Unverified).
+
+The workflow runs for `v*` tag pushes, manual dispatch, and pull requests that change the workflow file. A tag creates a GitHub Release containing Windows MSI/EXE, macOS universal DMG, Linux DEB/RPM/AppImage, Android debug-signed APK, and unsigned iOS IPA; manual and PR runs build and upload artifacts instead. A hyphen in a tag marks a pre-release. Packages are unsigned except for Android's debug signature, and have not been tested on devices (Unverified). Telegram start/result messages and release files are optional and require repository secrets; PR runs do not send notifications. The build runs `cargo update` for Tauri crates to match npm package versions, so it does not necessarily use the checked-in Cargo.lock versions. See [[docs/yayin-ve-telegram.md]] for release use and Telegram setup.
 
 ## Git and review rules
 
