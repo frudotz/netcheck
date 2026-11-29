@@ -23,6 +23,10 @@ NetCheck tek kod tabanından Android, iOS, macOS, Windows ve Linux için derleni
 
 Kaynaklar: [`src-tauri/src/platform/icmp.rs`](../src-tauri/src/platform/icmp.rs) (ping yöntemleri), [`src-tauri/src/platform/device.rs`](../src-tauri/src/platform/device.rs) (cihaz adı), `netdev` özellikleri [`src-tauri/Cargo.toml`](../src-tauri/Cargo.toml). Ayrıntı: [`lat.md/networking.md`](../lat.md/networking.md).
 
+## Minimum işletim sistemi
+
+Paketleme hedefleri ve ürün bilgisi [`src-tauri/tauri.conf.json`](../src-tauri/tauri.conf.json) içinde tanımlıdır. Windows için ayrı minimum sürüm belirtilmez; WebView2 gerekir. macOS minimumu 10.15'tir. Linux için ayrı minimum sürüm belirtilmez; `webkit2gtk-4.1` gerekir. Android minimumu API 24'tür (Android 7.0); iOS minimumu 15.0'dır. Android ve iOS üretilmiş projeleri sırasıyla [`src-tauri/gen/android/app/build.gradle.kts`](../src-tauri/gen/android/app/build.gradle.kts) ve [`src-tauri/gen/apple/project.yml`](../src-tauri/gen/apple/project.yml) ile bu değerlerle uyumludur. Paket ürün bilgisi kategori (`Utility`), kısa açıklama (`NetCheck`) ve uzun açıklamadan oluşur.
+
 ### "Farklı yolla" ve "yok" satırları için ne yapıldı
 
 - **Ping:** her platformun yöntemi `get_platform_info` yanıtında `icmp` olarak döner ve Ayarlar'da gösterilir. IPv6 hedefleri hiçbir platformda desteklenmez; hedefler zaten IPv4'tür.

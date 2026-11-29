@@ -25,6 +25,12 @@ Current state on `master` (`dbe4c91`). The course's feature × platform table (T
 | iOS | Simulator + reported | Simulator build and launch recorded in PR #28. Physical iPhone results are only reported; see [[platforms#iOS]] |
 | Browser | Preview only | Layout preview; no network data ([[frontend#Browser preview]]) |
 
+## Minimum OS versions
+
+[[src-tauri/tauri.conf.json]] sets the mobile and macOS minimum OS versions and package metadata; generated Android and iOS projects match those targets.
+
+macOS requires 10.15, iOS requires 15.0, and Android requires API 24 (Android 7.0). Windows has no separate minimum OS value in the Tauri configuration and requires WebView2; Linux has no separate minimum OS value and requires `webkit2gtk-4.1`. The package metadata defines the Utility category plus short and long descriptions. Generated targets agree: Android `minSdk` is 24 in [[src-tauri/gen/android/app/build.gradle.kts]], and iOS deployment target is 15.0 in [[src-tauri/gen/apple/project.yml]].
+
 ## Android
 
 Android is the most thoroughly verified mobile target: emulator and one physical device, on both Wi-Fi and mobile data.
